@@ -1,25 +1,48 @@
-# 🍴 Food Management System (C++ Project)
+# Food Management System
 
-A simple **console-based Food Management System** written in C++ to manage food items, stock, and billing.  
-This project demonstrates **Object-Oriented Programming (OOP)** concepts like **classes, objects, encapsulation, and arrays**.
+A C++ command-line app for tracking inventory and billing customers. A sale updates the same stock record that the low-stock check reads.
 
----
+[Read the implementation](./food.cpp) · [Try a sample sale](#try-a-sample-sale)
 
-## ✨ Features
-- ➕ **Add Food Item** – Enter name, price, category (veg/non-veg), and quantity.  
-- 📋 **Display All Items** – View all available food items with details.  
-- 🗑️ **Delete Food Item** – Remove an item by name.  
-- ✏️ **Update Food Item** – Update price, category, and quantity of an existing item.  
-- ⚠️ **Low Stock Alert** – Displays items with stock less than 5.  
-- 🧾 **Generate Bill** – Buy multiple items, auto-deduct stock, and apply **10% discount** on orders of 5 or more quantities of the same item.  
+## Build and run
 
----
+Use a C++11 compiler such as GCC or Clang. The program uses only the standard library.
 
-## 🛠️ Tech Stack
-- **Language:** C++  
-- **Concepts Used:** Classes, Objects, Arrays, Functions, Loops, Conditionals  
-- **IDE Support:** Works on Code::Blocks, Visual Studio Code, or any C++ compiler (g++/clang++)  
+```sh
+git clone https://github.com/sargunpreeet/Food-Management-System.git
+cd Food-Management-System
+g++ -std=c++11 -Wall -Wextra -pedantic food.cpp -o food
+./food
+```
 
----
+On Windows with MinGW, run `.\food.exe` in PowerShell after compiling.
 
-## 📂 Project Structure
+## Try a sample sale
+
+| Menu choice | What to enter | What to check |
+| --- | --- | --- |
+| **1** · Add food item | `Veg Wrap`, `80`, `veg`, `8` on separate lines | Eight wraps at Rs. 80 each |
+| **6** · Generate bill | `Veg Wrap`, `5`, then `n` | A 10% discount brings the bill from Rs. 400 to Rs. 360 |
+| **5** · Check low stock | No extra input | Three wraps remain, below the threshold of five |
+| **7** · Exit | No extra input | The session ends |
+
+The program prints these lines during the sale and stock check.
+
+```text
+Added to bill with Rs.40 discount.
+Total Bill: Rs.360
+
+Items with low stock (less than 5):
+Name: Veg Wrap
+Price: Rs.80
+Category: veg
+Quantity: 3
+```
+
+## How the inventory works
+
+- `FoodItem` holds the name, price, category and quantity. `Inventory` stores up to 100 items in memory. Closing the program clears them.
+- Menu options **2**, **3** and **4** list, delete and update items. Name lookups use an exact, case-sensitive match.
+- `generateBill()` applies the discount separately to each line of five or more units. It skips lines with an unknown name or insufficient stock.
+
+Use positive quantities and valid numbers. This example assumes well-formed input and uses floating-point prices.
