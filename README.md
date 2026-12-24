@@ -4,6 +4,8 @@ A C++ command-line app for tracking inventory and billing customers. A sale upda
 
 [Read the implementation](./food.cpp) · [Try a sample sale](#try-a-sample-sale)
 
+![Sample terminal sale. Five wraps at Rs. 80 each cost Rs. 360 after a 10% discount. Three of eight remain, triggering a low-stock alert.](./docs/sale.svg)
+
 ## Build and run
 
 Use a C++11 compiler such as GCC or Clang. The program uses only the standard library.
